@@ -1,0 +1,12 @@
+{
+  "name": "personal-money-tracker",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "npm --prefix mobile start",
+    "android": "npm --prefix mobile run android",
+    "ios": "npm --prefix mobile run ios",
+    "test": "node --test scripts/verify-accounting.mjs tests/*.test.mjs"
+  }
+}

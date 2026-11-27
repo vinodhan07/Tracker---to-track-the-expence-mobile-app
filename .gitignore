@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+server/dist/
+mobile/dist/
+mobile/web-build/
+*.tsbuildinfo
+
+# Expo & React Native
+.expo/
+mobile/.expo/
+mobile/expo-env.d.ts
+mobile/.kotlin/
+mobile/ios/
+mobile/android/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+*.apk
+*.aab
+*.ipa
+.metro-health-check*
+
+# Environment & secrets
+.env
+.env.*
+server/.env
+server/.env.*
+mobile/.env
+mobile/.env.*
+!.env.example
+!server/.env.example
+!mobile/.env.example
+
+# Logs & local artifacts
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.local
+scratch/
+.playwright-mcp/
+
+# Editor & OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
