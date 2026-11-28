@@ -117,7 +117,8 @@ authRouter.post('/signup', async (req: Request, res: Response) => {
     });
   } catch (err) {
     console.error('Signup error:', err);
-    res.status(500).json({ error: 'Failed to create account' });
+    const message = err instanceof Error ? err.message : 'Failed to create account';
+    res.status(500).json({ error: message });
   }
 });
 
@@ -266,8 +267,18 @@ authRouter.post('/login', async (req: Request, res: Response) => {
     }
 
     if (!user.email_verified) {
+      const code = generateSixDigitCode();
+      const codeHash = hashCode(code);
+      const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toISOString();
+      await sql`
+        UPDATE users
+        SET verification_token_hash = ${codeHash},
+            verification_expires_at = ${expiresAt}
+        WHERE id = ${user.id}
+      `;
+      await sendVerificationEmail(user.email, user.display_name, code);
       res.status(403).json({
-        error: 'Please verify your email address before signing in',
+        error: 'Please verify your email address. A 6-digit OTP has been sent to your email.',
         requiresVerification: true,
         email: user.email,
       });

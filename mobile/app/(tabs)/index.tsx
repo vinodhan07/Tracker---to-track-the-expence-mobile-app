@@ -6,11 +6,11 @@ import {
   ScrollView,
   Pressable,
   TouchableOpacity,
-  SafeAreaView,
   Platform,
   StatusBar,
   Animated,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { StorageService, useStoreSubscription } from '../../src/db/storage';
